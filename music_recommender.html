@@ -1,0 +1,234 @@
+<!DOCType html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Music</title>
+</head>
+<body> 
+<nav class="navbar">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="MuseumInspo.html">Inspiration Starter: Artwork</a></li>
+            <li><a href="fortune.html">Guidance: Speak To TheFortune Teller</a></li>
+            <li><a href="Music_recommender.html">Inspiration Starter: Music</a></li>
+            <li><a href="guess_the_artist.html">Brain Awakener: Guess The Painter</a></li>
+            
+        </ul>
+</nav>
+<h1>Music Recommendation Generator</h1>
+<div class="mainFrame">
+    <div class="mainFrameCol1">
+        <div class="container">
+
+            <div class="row1"><h3>Of these colors, which is your favorte?</h3></div>
+            <div class="row">
+                <select class = "select" id = "answer.1">Question 1>
+                    <option>Lime Green</option>
+                    <option>Cobalt</option>
+                    <option>Burnt Umber</option>
+                    <option>Payne's Gray</option>
+                    <option>Sunflower Yellow</option>
+                </select>
+            </div>
+
+            <div class="row1"><h3>What was your favorite subject in school?</h3></div>
+            <div class="row">
+                <select class = "select" id = "answer.2">Question 2>
+                    <option>Literature</option>
+                    <option>Geometry</option>
+                    <option>Chemistry</option>
+                    <option>Recess</option>
+                    <option>History</option>
+                </select>
+            </div>
+
+            <div class="row1"><h3>Of these choices, which is your least favorite dessert?</h3></div>
+            <div class="row">
+                <select class = "select" id = "answer.3">Question 3>
+                    <option>Cheesecake</option>
+                    <option>Rum Raisin Ice Cream</option>
+                    <option>Flan</option>
+                    <option>Fruit Cake</option>
+                    <option>Creme Brule</option>
+                </select>
+            </div>
+            <div class="row" style="height:30px">
+                <button class="buttonStyle" style="width: 470px; border-radius: 5px;" onclick=button()>Give me something to listen to!</button>
+            </div>
+            <div id="answerContainer">
+                <div class = "row2" style="height: 100px;">
+                    <div id="answer"></div>
+                    <div id="release"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mainFrameCol2">
+        <div id="imageContainer" class="imgContainer">
+            <a id="imglink" target="_blank">
+                <img style="width: 100%; height: 100%; max-width: 100%;" id="image">
+            </a>
+        </div>
+        
+    </div>
+</div>
+
+<div class="footerbelow">
+    <footer>
+        <small>© 2026 Aubrey Mailloux, Dan Potterton, Nolan Webster</small>
+    </footer>
+</div>
+
+<script>
+
+    document.getElementById("imageContainer").style.display = 'none';
+    document.getElementById("answer").style.display = 'none';
+    document.getElementById("answerContainer").style.display = 'none';
+
+    async function button () {
+    
+    let today = new Date();
+    let maxYear = today.getFullYear();
+    let minYear = today.getFullYear() - 50;
+
+    let decade1 = Math.round(Math.random() * ((minYear + 10) - minYear) + minYear);
+    let decade2 = Math.round(Math.random() * ((minYear + 20) - (minYear + 11)) + (minYear + 11));    
+    let decade3 = Math.round(Math.random() * ((minYear + 30) - (minYear + 21)) + (minYear + 21));
+    let decade4 = Math.round(Math.random() * ((minYear + 40) - (minYear + 31)) + (minYear + 31));
+    let decade5 = Math.round(Math.random() * (maxYear - (minYear + 41)) + (minYear + 41));
+
+    let genre1 = "Jazz";
+    let genre2 = "Classical";
+    let genre3 = "Electronic";
+    let genre4 = "Pop";
+    let genre5 = "Reggae";
+
+    let country1 = ["US", "Canada", "Mexico"];
+    let country2 = ["South Korea", "Japan", "Indonesia"];
+    let country3 = ["Spain", "Belgium", "Italy"];
+    let country4 = ["Argentina", "Equador", "Colombia"];
+    let country5 = ["Egypt", "Ghana", "Algeria"];
+
+    let countryChoice1 = Math.round(Math.random() * (country1.length - 1));
+    let countryChoice2 = Math.round(Math.random() * (country2.length - 1));
+    let countryChoice3 = Math.round(Math.random() * (country3.length - 1));
+    let countryChoice4 = Math.round(Math.random() * (country4.length - 1));
+    let countryChoice5 = Math.round(Math.random() * (country5.length - 1));
+
+    let randomCountry1 = country1[countryChoice1];
+    let randomCountry2 = country2[countryChoice2];
+    let randomCountry3 = country3[countryChoice3];
+    let randomCountry4 = country4[countryChoice4];
+    let randomCountry5 = country5[countryChoice5];
+
+
+    let input1 = document.getElementById("answer.1").value;
+    let translate1 = "";
+    let input2 = document.getElementById("answer.2").value;
+    let translate2 = "";
+    let input3 = document.getElementById("answer.3").value;
+    let translate3 = "";
+
+    <!--Translates question 1 to Genere-->
+    if (input1 == "Lime Green"){
+        translate1 = genre1
+    }
+    if (input1 == "Cobalt"){
+        translate1 = genre2
+    }
+    if (input1 == "Burnt Umber"){
+        translate1 = genre3
+    }
+    if (input1 == "Payne's Gray"){
+        translate1 = genre4
+    }
+    if (input1 == "Sunflower Yellow"){
+        translate1 = genre5
+    }
+    <!--Translates question 2 to release year within a decade-->
+    if (input2 == "Literature"){
+        translate2 = decade1
+    }
+    if (input2 == "Geometry"){
+        translate2 = decade2
+    }
+    if (input2 == "Chemistry"){
+        translate2 = decade3
+    }
+    if (input2 == "Recess"){
+        translate2 = decade4
+    }
+    if (input2 == "History"){
+        translate2 = decade5
+    }
+    <!--Translates question 3 to country-->
+    if (input3 == "Cheesecake"){
+        translate3 = randomCountry1
+    }
+    if (input3 == "Rum Raisin Ice Cream"){
+        translate3 = randomCountry2
+    }
+    if (input3 == "Flan"){
+        translate3 = randomCountry3
+    }
+    if (input3 == "Fruit Cake"){
+        translate3 = randomCountry4
+    }
+    if (input3 == "Creme Brule"){
+        translate3 = randomCountry5
+    }
+
+    let url = `https://api.discogs.com/database/search?q=&type=all&country=${translate3}&genre=${translate1}&year=${translate2}&sort=have&sort_order=desc&key=MRbvGdUlHXRuHLSiarHs&secret=pezYevQTppnBXLwxIOCFjFVbHmfJcwAI`;
+
+    let response = await fetch(url);
+    let data = await response.json();
+    let datalength =  Number(data["pagination"]["items"]);
+    let fallback = 0;
+    if (datalength < 1) {
+        fallback++;
+        let punkLabels = ["Toxic%State%Records", "Sorry%State", "SST%Records", "Revelation%Records%(8)", "La%Vida%Es%Un%Mus", "Dischord%Records", "General%Speech", "Unlawful%Assembly", "Crass%Records", "Stupid%Bag%Records", "Profane%Existence", "Touch%And%Go", "Havoc%Records", "Toxic%Shock", "Neon%Taste", "Iron%Lung%Records", "Clay%Records", "Beach%Impediment%Records", "Mendeku%Diskak", "Static%Shock%Records", "Longshot%Music", "11%PM%Records", "Roachleg Records", "Drunken%Sailor%Records", "D4MT%Labs%Inc%Neurosonic%Research", "Side%Two"];
+        let randomLabelIndex = Math.round(Math.random() * (punkLabels.length - 1));
+        let randomLabel = punkLabels[randomLabelIndex];
+        url = `https://api.discogs.com/database/search?q=&type=all&label=${randomLabel}&sort=have&sort_order=desc&key=MRbvGdUlHXRuHLSiarHs&secret=pezYevQTppnBXLwxIOCFjFVbHmfJcwAI`;
+        response = await fetch(url);
+        data = await response.json();
+        datalength =  Number(data["pagination"]["items"]);
+    } 
+
+    let max = 50;
+
+    if(datalength < 50){max = datalength}
+    let randomAlbum = (Math.round(Math.random() * (max - 1) + 1)) - 1;
+
+    let genre = translate1
+    if (fallback == 1){genre = data["results"][randomAlbum]["genre"][0]}
+    let title = data["results"][randomAlbum]["title"];
+    let country = data["results"][randomAlbum]["country"];
+    let year = data["results"][randomAlbum]["year"];
+    let style = data["results"][randomAlbum]["style"][0];
+    let label = data["results"][randomAlbum]["label"][0];
+    let cover = data["results"][randomAlbum]["cover_image"];
+    let uri = data["results"][randomAlbum]["uri"];
+    let link = 'https://discogs.com'+ uri;
+
+    if (style === undefined){style = genre};
+    if (country === "US"){country = "the United States"};
+    genre = genre.toLowerCase(); 
+    document.getElementById("imageContainer").style.display = 'inline';
+    document.getElementById("answerContainer").style.display = 'inline';
+    document.getElementById("answer").style.display = 'inline';
+    document.getElementById("answer").innerHTML = "I'm feeling something from " + country + " for you. Perhaps some " + genre + ", around " + year + ". Check out this release!";
+    document.getElementById("image").src = cover;
+    document.getElementById("release").innerHTML = title + " (" + label + "), " + year + "</br></br>Click on the album to learn more!";
+    document.getElementById("imglink").href= link;
+    document.getElementById("image").alt = title;
+
+}
+</script>
+
+</body>
+</html>
